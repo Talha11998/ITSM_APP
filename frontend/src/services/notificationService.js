@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "https://itsm-app-two.vercel.app/api/notifications";
+const API_URL = "https://itsmappbackend.vercel.app/api/notifications";
 
 export const getNotifications = async (token) => {
   const response = await axios.get(API_URL, {
@@ -20,7 +20,7 @@ export const markNotificationAsRead = async (id, token) => {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    }
+    },
   );
 
   return response.data;
@@ -34,7 +34,7 @@ export const markAllNotificationsAsRead = async (token) => {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    }
+    },
   );
 
   return response.data;

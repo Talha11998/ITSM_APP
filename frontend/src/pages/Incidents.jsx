@@ -1,4 +1,5 @@
-const API_URL = import.meta.env.VITE_API_URL || "https://itsm-app-two.vercel.app";
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://itsmappbackend.vercel.app";
 
 import { useEffect, useState } from "react";
 import api from "../api/axios";
@@ -11,7 +12,7 @@ import {
   FileText,
   UserCheck,
   Tag,
-  Briefcase
+  Briefcase,
 } from "lucide-react";
 const Incidents = () => {
   const { user } = useAuth();
@@ -31,9 +32,7 @@ const Incidents = () => {
     } catch (err) {
       console.error("Fetch incidents error:", err);
 
-      setError(
-        err.response?.data?.message || "Failed to fetch incidents"
-      );
+      setError(err.response?.data?.message || "Failed to fetch incidents");
     } finally {
       setLoading(false);
     }
@@ -69,10 +68,8 @@ const Incidents = () => {
 
   return (
     <div className="min-h-screen w-full bg-slate-50 p-6 lg:p-8">
-
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between gap-4 mb-8">
-
         <div>
           <h1 className="text-2xl font-bold text-slate-800">
             Incident Management
@@ -92,27 +89,22 @@ const Incidents = () => {
           <RefreshCw size={16} />
           Refresh
         </button>
-
       </div>
 
       {/* Incident count */}
       <div className="bg-white border border-slate-200 rounded-xl p-5 mb-6">
         <div className="flex items-center gap-3">
-
           <div className="p-3 bg-red-50 rounded-lg">
             <AlertCircle className="text-red-600" size={24} />
           </div>
 
           <div>
-            <p className="text-sm text-slate-500">
-              Total Incidents
-            </p>
+            <p className="text-sm text-slate-500">Total Incidents</p>
 
             <h2 className="text-2xl font-bold text-slate-800">
               {incidents.length}
             </h2>
           </div>
-
         </div>
       </div>
 
@@ -125,131 +117,121 @@ const Incidents = () => {
 
       {/* Error */}
       {!loading && error && (
-        <div className="bg-red-50 border border-red-200
-        text-red-700 p-4 rounded-lg">
+        <div
+          className="bg-red-50 border border-red-200
+        text-red-700 p-4 rounded-lg"
+        >
           {error}
         </div>
       )}
 
       {/* Empty state */}
-      
-{/* Incident cards */}
-{!loading && !error && incidents.length > 0 && (
-  <div className="space-y-3">
 
-    {incidents.map((incident) => (
-      <article
-        key={incident._id}
-        className="bg-white border border-slate-200 rounded-xl hover:border-teal-300 hover:shadow-md transition-all duration-200 overflow-hidden"
-      >
-        <div className="p-4 lg:p-5">
+      {/* Incident cards */}
+      {!loading && !error && incidents.length > 0 && (
+        <div className="space-y-3">
+          {incidents.map((incident) => (
+            <article
+              key={incident._id}
+              className="bg-white border border-slate-200 rounded-xl hover:border-teal-300 hover:shadow-md transition-all duration-200 overflow-hidden"
+            >
+              <div className="p-4 lg:p-5">
+                {/* TOP ROW: INCIDENT ID, PRIORITY, STATUS */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">
+                      #{incident._id.slice(-6).toUpperCase()}
+                    </span>
 
-          {/* TOP ROW: INCIDENT ID, PRIORITY, STATUS */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-xs font-semibold ${getStatusStyle(
+                        incident.status,
+                      )}`}
+                    >
+                      {incident.status}
+                    </span>
 
-            <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-xs font-semibold ${getPriorityStyle(
+                        incident.priority,
+                      )}`}
+                    >
+                      {incident.priority?.toUpperCase() || "MEDIUM"}
+                    </span>
 
-              <span className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">
-                #{incident._id.slice(-6).toUpperCase()}
-              </span>
+                    <span className="flex items-center gap-1 text-xs font-semibold text-slate-400">
+                      <AlertCircle size={14} />
+                      INCIDENT
+                    </span>
+                  </div>
+                </div>
 
-              <span
-                className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                  getStatusStyle(incident.status)
-                }`}
-              >
-                {incident.status}
-              </span>
+                {/* TITLE AND DESCRIPTION */}
+                <div className="mt-3 min-w-0">
+                  <h3 className="text-base font-bold text-slate-900 break-words">
+                    {incident.title}
+                  </h3>
 
-              <span
-                className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                  getPriorityStyle(incident.priority)
-                }`}
-              >
-                {incident.priority?.toUpperCase() || "MEDIUM"}
-              </span>
+                  <p className="text-sm text-slate-500 mt-1 line-clamp-1">
+                    {incident.description}
+                  </p>
+                </div>
 
-              <span className="flex items-center gap-1 text-xs font-semibold text-slate-400">
-                <AlertCircle size={14} />
-                INCIDENT
-              </span>
+                {/* COMPACT INCIDENT INFORMATION */}
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-4 pt-3 border-t border-slate-100">
+                  {/* CATEGORY */}
+                  <div className="flex items-center gap-2">
+                    <Tag size={15} className="text-teal-600 shrink-0" />
+                    <span className="text-xs text-slate-400">Category:</span>
+                    <span className="text-xs font-semibold text-slate-700">
+                      {incident.category || "N/A"}
+                    </span>
+                  </div>
 
-            </div>
+                  {/* AFFECTED SERVICE */}
+                  <div className="flex items-center gap-2">
+                    <Briefcase size={15} className="text-teal-600 shrink-0" />
+                    <span className="text-xs text-slate-400">Service:</span>
+                    <span className="text-xs font-semibold text-slate-700">
+                      {incident.affectedService || "N/A"}
+                    </span>
+                  </div>
 
-          </div>
+                  {/* CREATED BY */}
+                  <div className="flex items-center gap-2">
+                    <User size={15} className="text-teal-600 shrink-0" />
+                    <span className="text-xs text-slate-400">Created:</span>
+                    <span className="text-xs font-semibold text-slate-700">
+                      {incident.createdBy?.name || "Unknown"}
+                    </span>
+                  </div>
 
-          {/* TITLE AND DESCRIPTION */}
-          <div className="mt-3 min-w-0">
+                  {/* CREATED DATE */}
+                  <div className="flex items-center gap-2">
+                    <CalendarDays
+                      size={15}
+                      className="text-teal-600 shrink-0"
+                    />
+                    <span className="text-xs text-slate-400">Date:</span>
+                    <span className="text-xs font-semibold text-slate-700">
+                      {new Date(incident.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
 
-            <h3 className="text-base font-bold text-slate-900 break-words">
-              {incident.title}
-            </h3>
-
-            <p className="text-sm text-slate-500 mt-1 line-clamp-1">
-              {incident.description}
-            </p>
-
-          </div>
-
-          {/* COMPACT INCIDENT INFORMATION */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-4 pt-3 border-t border-slate-100">
-
-            {/* CATEGORY */}
-            <div className="flex items-center gap-2">
-              <Tag size={15} className="text-teal-600 shrink-0" />
-              <span className="text-xs text-slate-400">Category:</span>
-              <span className="text-xs font-semibold text-slate-700">
-                {incident.category || "N/A"}
-              </span>
-            </div>
-
-            {/* AFFECTED SERVICE */}
-            <div className="flex items-center gap-2">
-              <Briefcase size={15} className="text-teal-600 shrink-0" />
-              <span className="text-xs text-slate-400">Service:</span>
-              <span className="text-xs font-semibold text-slate-700">
-                {incident.affectedService || "N/A"}
-              </span>
-            </div>
-
-            {/* CREATED BY */}
-            <div className="flex items-center gap-2">
-              <User size={15} className="text-teal-600 shrink-0" />
-              <span className="text-xs text-slate-400">Created:</span>
-              <span className="text-xs font-semibold text-slate-700">
-                {incident.createdBy?.name || "Unknown"}
-              </span>
-            </div>
-
-            {/* CREATED DATE */}
-            <div className="flex items-center gap-2">
-              <CalendarDays size={15} className="text-teal-600 shrink-0" />
-              <span className="text-xs text-slate-400">Date:</span>
-              <span className="text-xs font-semibold text-slate-700">
-                {new Date(incident.createdAt).toLocaleDateString()}
-              </span>
-            </div>
-
-            {/* ASSIGNED USER */}
-            <div className="flex items-center gap-2">
-              <UserCheck size={15} className="text-teal-600 shrink-0" />
-              <span className="text-xs text-slate-400">Assigned To:</span>
-              <span className="text-xs font-semibold text-slate-700">
-                {incident.assignedTo?.name || "Unassigned"}
-              </span>
-            </div>
-
-          </div>
-
+                  {/* ASSIGNED USER */}
+                  <div className="flex items-center gap-2">
+                    <UserCheck size={15} className="text-teal-600 shrink-0" />
+                    <span className="text-xs text-slate-400">Assigned To:</span>
+                    <span className="text-xs font-semibold text-slate-700">
+                      {incident.assignedTo?.name || "Unassigned"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
-      </article>
-    ))}
-
-  </div>
-)}
-
-
-
+      )}
     </div>
   );
 };

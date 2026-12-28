@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -20,7 +19,7 @@ function Categories() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  const API_URL = "https://itsm-app-two.vercel.app/api/categories";
+  const API_URL = "https://itsmappbackend.vercel.app/api/categories";
 
   const authHeaders = {
     headers: {
@@ -65,7 +64,7 @@ function Categories() {
       await axios.put(
         `${API_URL}/${id}`,
         { name: editName.trim() },
-        authHeaders
+        authHeaders,
       );
 
       setEditingId(null);
@@ -95,12 +94,11 @@ function Categories() {
   }, []);
 
   const filteredCategories = categories.filter((category) =>
-    category.name.toLowerCase().includes(search.toLowerCase())
+    category.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
     <div className="w-full min-h-screen bg-slate-50 p-5 md:p-7">
-
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
@@ -142,7 +140,6 @@ function Categories() {
 
       {/* Category Table */}
       <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-
         {/* Search */}
         <div className="flex items-center justify-between gap-3 p-4 border-b border-slate-100">
           <h3 className="text-sm font-semibold text-slate-700">
@@ -177,14 +174,20 @@ function Categories() {
             <tbody className="divide-y divide-slate-100">
               {loading ? (
                 <tr>
-                  <td colSpan="3" className="text-center py-10 text-sm text-slate-400">
+                  <td
+                    colSpan="3"
+                    className="text-center py-10 text-sm text-slate-400"
+                  >
                     Loading categories...
                   </td>
                 </tr>
               ) : filteredCategories.length === 0 ? (
                 <tr>
                   <td colSpan="3" className="text-center py-10">
-                    <FolderOpen className="mx-auto text-slate-300 mb-2" size={25} />
+                    <FolderOpen
+                      className="mx-auto text-slate-300 mb-2"
+                      size={25}
+                    />
                     <p className="text-sm text-slate-500">
                       No categories found
                     </p>

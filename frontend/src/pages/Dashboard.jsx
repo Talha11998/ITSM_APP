@@ -24,7 +24,8 @@ import {
 import axios from "axios";
 import NotificationBell from "../components/notifications/NotificationBell";
 import { useNavigate } from "react-router-dom";
-const API_URL = import.meta.env.VITE_API_URL || "https://itsm-app-two.vercel.app";
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://itsmappbackend.vercel.app";
 
 const getStoredUser = () => {
   try {
@@ -133,7 +134,7 @@ const Dashboard = () => {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
-  const [username,setUsername] = useState("");
+  const [username, setUsername] = useState("");
   const token = localStorage.getItem("token");
   const user = getStoredUser();
 
@@ -155,9 +156,9 @@ const Dashboard = () => {
         });
 
         const result = response.data;
-        const username=result.name;
+        const username = result.name;
         setUsername(username);
-        console.log("result",result.name);
+        console.log("result", result.name);
         setTickets(Array.isArray(result) ? result : result?.tickets || []);
       } catch (err) {
         console.error("User dashboard error:", err);
@@ -259,7 +260,7 @@ const Dashboard = () => {
       navigate(`/ticket/${ticket._id}`);
     }
   };
-  
+
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Main Content */}
@@ -323,7 +324,7 @@ const Dashboard = () => {
               </p>
 
               <h1 className="text-2xl lg:text-3xl font-bold text-slate-900">
-                Welcome back, {(username)}!
+                Welcome back, {username}!
               </h1>
 
               <p className="text-sm text-slate-500 mt-2">

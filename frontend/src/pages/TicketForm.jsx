@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = import.meta.env.VITE_API_URL || "https://itsm-app-two.vercel.app";
+const API_URL =
+  import.meta.env.VITE_API_URL || "https://itsmappbackend.vercel.app";
 
 const TicketForm = () => {
   const navigate = useNavigate();

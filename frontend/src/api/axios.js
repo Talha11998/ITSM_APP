@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://itsm-app-two.vercel.app/api",
+  baseURL: "https://itsmappbackend.vercel.app/api",
 });
 api.interceptors.request.use(
   (config) => {
@@ -10,10 +10,10 @@ api.interceptors.request.use(
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-    console.log("token",token);
+    console.log("token", token);
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 export default api;
