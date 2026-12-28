@@ -5,7 +5,7 @@ const {
   getAgentSLAOverview,
 } = require("../controllers/slaController");
 
-const { auth } = require("../middleware/authMiddleware");
+const authenticate = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
@@ -31,8 +31,8 @@ const agentOnly = (req, res, next) => {
   next();
 };
 
-router.get("/overview", auth, adminOnly, getSLAOverview);
+router.get("/overview", authenticate.auth, adminOnly, getSLAOverview);
 
-router.get("/agent-overview", auth, agentOnly, getAgentSLAOverview);
+router.get("/agent-overview", authenticate.auth, agentOnly, getAgentSLAOverview);
 
 module.exports = router;

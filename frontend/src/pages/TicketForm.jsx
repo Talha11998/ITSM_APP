@@ -238,20 +238,6 @@ const TicketForm = () => {
               </div>
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-2">
-                  Assigned To
-                </label>
-
-                <input
-                  type="text"
-                  name="assignedTo"
-                  value={form.assignedTo}
-                  onChange={handleChange}
-                  placeholder="Enter Agent name"
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
                   Affected Service
                 </label>
 

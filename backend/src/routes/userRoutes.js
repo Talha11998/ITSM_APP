@@ -7,21 +7,21 @@ const {
   updateUserStatus,
 } = require("../controllers/userController");
 
-const { auth } = require("../middleware/authMiddleware");
+const authenticate = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
 
-router.get("/users", auth, authorizeRoles("admin"), getUsers);
+router.get("/users", authenticate.auth, authorizeRoles("admin"), getUsers);
 
 router.patch(
   "/users/:id/role",
-  auth,
+  authenticate.auth,
   authorizeRoles("admin"),
   updateUserRole
 );
 
 router.patch(
   "/users/:id/status",
-  auth,
+  authenticate.auth,
   authorizeRoles("admin"),
   updateUserStatus
 );

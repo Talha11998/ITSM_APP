@@ -9,19 +9,19 @@ const {
   deleteNotification,
 } = require("../controllers/notificationController");
 
-const { auth } = require("../middleware/authMiddleware");
+const authenticate = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-router.get("/", auth, getNotifications);
+router.get("/", authenticate.auth, getNotifications);
 
-router.get("/unread-count", auth, getUnreadCount);
+router.get("/unread-count", authenticate.auth, getUnreadCount);
 
-router.patch("/read-all", auth, markAllAsRead);
+router.patch("/read-all", authenticate.auth, markAllAsRead);
 
-router.patch("/:id/read", auth, markAsRead);
+router.patch("/:id/read", authenticate.auth, markAsRead);
 
 // Delete an individual notification
-router.delete("/:id", auth, deleteNotification);
+router.delete("/:id", authenticate.auth, deleteNotification);
 
 module.exports = router;

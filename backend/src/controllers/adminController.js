@@ -1,4 +1,3 @@
-
 const asyncHandler = require("express-async-handler");
 const Ticket = require("../models/Ticket");
 const User = require("../models/User");

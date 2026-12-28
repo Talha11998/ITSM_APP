@@ -1,4 +1,3 @@
-
 const AT_RISK_WINDOW_MS = 60 * 60 * 1000;
 
 const calculateMetric = (deadline, completedAt, now) => {

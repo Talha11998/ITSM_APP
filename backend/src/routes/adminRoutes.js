@@ -1,8 +1,8 @@
 const express=require('express');
 const router=express.Router();
-const {auth}=require('../middleware/authMiddleware');
+const authenticate=require('../middleware/authMiddleware');
 const {getAdminInsights}=require('../controllers/adminController');
 
-router.get('/admin-insights',auth,getAdminInsights);
+router.get('/admin-insights',authenticate.auth,getAdminInsights);
 
 module.exports=router;

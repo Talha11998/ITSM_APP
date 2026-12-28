@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
-import TicketForm from "../components/tickets/TicketForm";
 import TicketList from "../components/tickets/TicketList";
 import { useAuth } from "../context/AuthContext";
-import UserSidebar from "../components/Layout/UserSidebar";
 
 const Tickets = () => {
   const { user } = useAuth();
@@ -89,10 +87,7 @@ const Tickets = () => {
           </p>
         </div>
 
-        {/* CREATE TICKET - USERS ONLY */}
-        {/* {user?.role === "user" && (
-          <TicketForm onCreated={handleTicketCreated} />
-        )} */}
+       
 
         {/* TICKET LIST CONTAINER */}
         <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">

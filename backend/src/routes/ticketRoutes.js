@@ -12,7 +12,7 @@ const {
   assignticket
 } = require("../controllers/ticketController");
 
-const { auth } = require("../middleware/authMiddleware");
+const authenticate = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
 const upload = require("../middleware/upload");
 const router = express.Router();
@@ -20,28 +20,28 @@ const router = express.Router();
 
   router
   .route("/")
-  .get(auth, getTickets)
-  .post(auth, upload.single("attachment"), createTicket);
+  .get(authenticate.auth, getTickets)
+  .post(authenticate.auth, upload.single("attachment"), createTicket);
 
-router.get("/incidents", auth, getIncidents);
+router.get("/incidents", authenticate.auth, getIncidents);
 
 
 router
   .route("/:id")
-  .get(auth, getTicketById)
-  .put(auth, updateTicket)
-  .delete(auth, deleteTicket);
+  .get(authenticate.auth, getTicketById)
+  .put(authenticate.auth, updateTicket)
+  .delete(authenticate.auth, deleteTicket);
 
-router.patch("/:id/assign", auth, authorizeRoles("admin"), assignticket);
+router.patch("/:id/assign", authenticate.auth, authorizeRoles("admin"), assignticket);
 
 router.patch(
   "/:id/status",
-  auth,
+  authenticate.auth,
   authorizeRoles("admin", "agent"),
   updateTicketStatus
 );
 
-router.post("/:id/comments", auth, addCommentToTicket);
+router.post("/:id/comments", authenticate.auth, addCommentToTicket);
 
 
 

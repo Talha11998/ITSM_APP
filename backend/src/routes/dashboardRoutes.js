@@ -6,13 +6,13 @@ const {
 } = require("../controllers/dashboardController");
 const {getDashboardMetrics}=require("../controllers/dashboardMetricsController");
 
-const { auth } = require("../middleware/authMiddleware");
+const authenticate = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-router.get("/summary", auth, getDashboardSummary);
-router.get("/category-breakdown", auth, getCategoryBreakdown);
-router.get("/status-breakdown", auth, getStatusBreakdown);
-router.get("/metrics",auth,getDashboardMetrics);
+router.get("/summary", authenticate.auth, getDashboardSummary);
+router.get("/category-breakdown", authenticate.auth, getCategoryBreakdown);
+router.get("/status-breakdown", authenticate.auth, getStatusBreakdown);
+router.get("/metrics",authenticate.auth,getDashboardMetrics);
 
 module.exports = router;

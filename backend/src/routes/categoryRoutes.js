@@ -7,19 +7,19 @@ const {
   deleteCategory,
 } = require("../controllers/categoryController");
 
-const { auth } = require("../middleware/authMiddleware");
+const authenticate = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
 
 const router = express.Router();
 
-router.get("/", auth, getCategories);
-router.get("/active", auth, getActiveCategories);
+router.get("/", authenticate.auth, getCategories);
+router.get("/active", authenticate.auth, getActiveCategories);
 
-router.post("/", auth, authorizeRoles("admin"), createCategory);
+router.post("/", authenticate.auth, authorizeRoles("admin"), createCategory);
 
 router
   .route("/:id")
-  .put(auth, authorizeRoles("admin"), updateCategory)
-  .delete(auth, authorizeRoles("admin"), deleteCategory);
+  .put(authenticate.auth, authorizeRoles("admin"), updateCategory)
+  .delete(authenticate.auth, authorizeRoles("admin"), deleteCategory);
 
 module.exports = router;
