@@ -1,12 +1,22 @@
+
 const mongoose = require("mongoose");
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(`${process.env.MONGO_URI}ITSM?appName=Cluster0`);
+    if (mongoose.connection.readyState === 1) {
+      return mongoose.connection;
+    }
+
+    const conn = await mongoose.connect(process.env.MONGO_URI, {
+      dbName: "ITSM",
+    });
+
     console.log(`MongoDB Connected: ${conn.connection.host}`);
+
+    return conn;
   } catch (error) {
-    console.error(`DB Error: ${error.message}`);
-    process.exit(1);
+    console.error("DB Connection Error:", error.message);
+    throw error;
   }
 };
 

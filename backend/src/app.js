@@ -37,6 +37,18 @@ io.on("connection", (socket) => {
 });
 
 
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    res.status(500).json({
+      message: "Database connection failed"
+    });
+  }
+});
+
 const authRoutes = require("./routes/authRoutes");
 const ticketRoutes = require("./routes/ticketRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
