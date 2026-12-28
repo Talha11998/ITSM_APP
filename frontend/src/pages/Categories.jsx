@@ -20,7 +20,7 @@ function Categories() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  const API_URL = "http://localhost:3000/api/categories";
+  const API_URL = "https://itsm-app-two.vercel.app/api/categories";
 
   const authHeaders = {
     headers: {
