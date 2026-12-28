@@ -49,8 +49,16 @@ const slaRoutes = require("./routes/slaRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const agentRoutes=require("./routes/agentRoutes");
 
+const corsOptions = {
+  origin: "https://itsm-app-two.vercel.app",
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
+
 app.use(express.json());
-app.use(cors());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tickets", ticketRoutes);
@@ -68,9 +76,10 @@ const PORT = process.env.PORT || 3000;
 
 connectDB();
 
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log("Socket.IO initialized successfully");
-});
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
 
 module.exports = app;
