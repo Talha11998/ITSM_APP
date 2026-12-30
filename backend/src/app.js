@@ -1,27 +1,16 @@
 require("dotenv").config();
 
 const express = require("express");
+
+
+
 const cors = require("cors");
 
 const connectDB = require("./config/db");
 
-// Routes
-const authRoutes = require("./routes/authRoutes");
-const ticketRoutes = require("./routes/ticketRoutes");
-const categoryRoutes = require("./routes/categoryRoutes");
-const dashboardRoutes = require("./routes/dashboardRoutes");
-const userRoute = require("./routes/userRoutes");
-const adminRoutes = require("./routes/adminRoutes");
-const slaRoutes = require("./routes/slaRoutes");
-const notificationRoutes = require("./routes/notificationRoutes");
-const agentRoutes = require("./routes/agentRoutes");
-
-// Middleware
-const notFound = require("./middleware/notFoundMiddleware");
-
 const app = express();
 
-// CORS configuration
+// 1. CORS configuration
 const corsOptions = {
   origin: "https://itsm-app-two.vercel.app",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
@@ -29,9 +18,11 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
+
+// 2. Parse JSON
 app.use(express.json());
 
-// Database connection middleware
+// 3. Database connection
 app.use(async (req, res, next) => {
   try {
     await connectDB();
@@ -46,6 +37,21 @@ app.use(async (req, res, next) => {
   }
 });
 
+// Keep your existing route imports and route definitions below.
+
+// Routes
+const authRoutes = require("./routes/authRoutes");
+const ticketRoutes = require("./routes/ticketRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const userRoute = require("./routes/userRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+const slaRoutes = require("./routes/slaRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+const agentRoutes = require("./routes/agentRoutes");
+
+// Middleware
+const notFound = require("./middleware/notFoundMiddleware");
 // Health check
 app.get("/", (req, res) => {
   res.status(200).json({
