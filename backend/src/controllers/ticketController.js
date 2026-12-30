@@ -3,10 +3,10 @@ const Ticket = require("../models/Ticket");
 const User = require("../models/User");
 const sendEmail = require("../utils/sendEmail");
 const SLA_POLICY = require("../utils/slaPolicy");
+const { createNotification } = require("../utils/createNotification");
 // @desc    Create ticket
 // @route   POST /api/tickets
 // @access  Private
-const { createNotification } = require("../utils/notificationService");
 const notifyUser = async (req, notificationData) => {
   try {
 
@@ -41,9 +41,16 @@ const notifyTicketParticipants = async (
   }
 };
 
+
 const createTicket = asyncHandler(async (req, res) => {
-  const { title, description, type, category, priority, affectedService } =
-    req.body;
+  const {
+    title,
+    description,
+    type,
+    category,
+    priority,
+    affectedService,
+  } = req.body;
 
   if (!title || !description || !category) {
     res.status(400);
@@ -60,6 +67,7 @@ const createTicket = asyncHandler(async (req, res) => {
 
   const now = new Date();
 
+  // 1. Create ticket
   const ticket = await Ticket.create({
     title,
     description,
@@ -69,11 +77,12 @@ const createTicket = asyncHandler(async (req, res) => {
     createdBy: req.user._id,
     affectedService,
 
-    // Automatically calculate SLA deadlines
-    responseDeadline: new Date(now.getTime() + sla.responseMinutes * 60 * 1000),
+    responseDeadline: new Date(
+      now.getTime() + sla.responseMinutes * 60 * 1000
+    ),
 
     resolutionDeadline: new Date(
-      now.getTime() + sla.resolutionMinutes * 60 * 1000,
+      now.getTime() + sla.resolutionMinutes * 60 * 1000
     ),
   });
 
@@ -81,8 +90,46 @@ const createTicket = asyncHandler(async (req, res) => {
     .populate("createdBy", "name email role")
     .populate("assignedTo", "name email role");
 
+  // 2. Find all active admins and agents
+  const adminsAndAgents = await User.find({
+    role: { $in: ["admin", "agent"] },
+    isActive: true,
+  }).select("_id");
+
+  // 3. Prepare recipients without duplicates
+  const recipientIds = new Set([
+    req.user._id.toString(),
+    ...adminsAndAgents.map(user => user._id.toString()),
+  ]);
+
+  // 4. Create notifications for all recipients
+  try {
+    await Promise.all(
+      [...recipientIds].map(userId => {
+        const isCreator =
+          userId === req.user._id.toString();
+
+        return createNotification(null, {
+          userId,
+          ticketId: ticket._id,
+          type: "ticket_created",
+          title: isCreator
+            ? "Ticket Created Successfully"
+            : "New Ticket Created",
+          message: isCreator
+            ? `Your ticket "${ticket.title}" has been created successfully.`
+            : `A new ticket "${ticket.title}" has been raised.`,
+        });
+      })
+    );
+  } catch (error) {
+    console.error("Ticket notification error:", error.message);
+  }
+
+  // 5. Return ticket response
   res.status(201).json(populatedTicket);
 });
+
 
 // @desc    Get tickets based on role
 // @route   GET /api/tickets
