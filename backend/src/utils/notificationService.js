@@ -1,7 +1,7 @@
 
 const Notification = require("../models/Notification");
 
-const createNotification = async (io, {
+const createNotification = async ({
   userId,
   ticketId = null,
   type,
