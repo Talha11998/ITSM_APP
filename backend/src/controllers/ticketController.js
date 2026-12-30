@@ -3,7 +3,7 @@ const Ticket = require("../models/Ticket");
 const User = require("../models/User");
 const sendEmail = require("../utils/sendEmail");
 const SLA_POLICY = require("../utils/slaPolicy");
-const { createNotification } = require("../utils/createNotification");
+const { createNotification } = require("../utils/notificationService");
 // @desc    Create ticket
 // @route   POST /api/tickets
 // @access  Private
