@@ -9,9 +9,8 @@ const SLA_POLICY = require("../utils/slaPolicy");
 const { createNotification } = require("../utils/notificationService");
 const notifyUser = async (req, notificationData) => {
   try {
-    const io = req.app.get("io");
 
-    await createNotification(io, notificationData);
+    await createNotification(null, notificationData);
   } catch (error) {
     // Notifications should not break ticket operations
     console.error("Notification error:", error.message);
